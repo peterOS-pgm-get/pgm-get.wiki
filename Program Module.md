@@ -37,6 +37,12 @@ These should not be changed by outside programs, but may be referenced
 | `programs` | `ProgramData[]` | `{}` | List of all installed programs |
 | `_programs` | `table<string: ProgramData>` | `{}` | Table of all installed programs, indexed by program name |
 
+## Classes
+
+| Class | Description |
+| --- | --- |
+| [`ProgramData`](#ProgramData) | Container for program data in manifest and local registry. |
+
 # Detail
 
 ## Functions
@@ -206,7 +212,7 @@ Container for program data in manifest and local registry.
 | `program` | `string` | **(Remote Manifest only)** Program name |
 | `name` | `string` | **(Local Registry only)** Program name |
 | `version` | `number` | Version number |
-| `files` | `string[]` | List if files for program |
+| `files` | `string[]` | List of files for program |
 | `url` | `nil\|string` | Alternate remote repository base URL |
 | `git` | `nil\|boolean` | If the program is on the standard GitHub repository |
 | `exec` | `nil\|string` | CLI script |
