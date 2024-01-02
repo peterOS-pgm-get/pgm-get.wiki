@@ -1,7 +1,8 @@
-# Command
 ```console
 pgm-get [mode] ...
 ```
+
+# Modes
 
 ## Install
 ```console
