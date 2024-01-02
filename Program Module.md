@@ -9,7 +9,7 @@ _G.pgmGet
 | --- | --- |
 | [`setCompleter()`](#setCompleter) | Set the CLI completer
 | [`init(osFsOpen)`](#init) | Initialize the module (OS only) |
-| [`savePgmList()`](#savePgmLis) | Save the current list of installed programs to file |
+| [`savePgmList()`](#savePgmList) | Save the current list of installed programs to file |
 | [`updateManifest(warnOld)`](#updateManifest) | Update program manifest from remote |
 | [`getPgmData(program)`](#getPgmData) | Get program data from installed program list |
 | [`getManifestPgmData(program)`](#getManifestPgmData) | Get program data from manifest |
@@ -19,20 +19,23 @@ _G.pgmGet
 | [`uninstall(program, toShell)`](#uninstall) | Uninstall a program, and remove it from local registry |
 
 ## Variables
+
+These should not be changed by outside programs, but may be referenced
+
 | Variable | Type | Starting Value | Description |
 | --- | --- | --- | ---|
-| [`manifestFilePath`](#manifestFilePath) | `string` | `"/os/pgm-get-manifest.json"` | Local path to manifest file |
-| [`pgmFilePath`](#pgmFilePath) | `string` | `"/os/pgms.json"` | Local path to program list file |
-| [`binPath`](#binPath) | `string` | `"/os/bin/"` | Local program installation path |
-| [`binModPath`](#binModPath) | `string` | `"os.bin."` | Local program installation module path (for require) |
-| [`remoteURL`](#remoteURL) | `string` | `"https://peter.crall.family/minecraft/cc/pgm-get/"` | Remote repository URL |
-| [`gitURL`](#gitURL) | `string` | `"https://raw.githubusercontent.com/peterOS-pgm-get/"` | Git repository URL |
-| [`log`](#log) | `Logger` | `pos.Logger('/home/.pgmLog/pgm-get.log')` | Logger |
-| [`warnOld`](#warnOld) | `boolean` | `true` | Warn on old program detected |
-| [`manifest`](#manifest) | `ProgramData[]` | `{}` | List of all known programs |
-| [`_manifest`](#_manifest) | `table<string: ProgramData>` | `{}` | Table of all known programs, indexed by program name |
-| [`programs`](#programs) | `ProgramData[]` | `{}` | List of all installed programs |
-| [`_programs`](#_programs) | `table<string: ProgramData>` | `{}` | Table of all installed programs, indexed by program name |
+| `manifestFilePath` | `string` | `"/os/pgm-get-manifest.json"` | Local path to manifest file |
+| `pgmFilePath` | `string` | `"/os/pgms.json"` | Local path to program list file |
+| `binPath` | `string` | `"/os/bin/"` | Local program installation path |
+| `binModPath` | `string` | `"os.bin."` | Local program installation module path (for require) |
+| `remoteURL` | `string` | `"https://peter.crall.family/minecraft/cc/pgm-get/"` | Remote repository URL |
+| `gitURL` | `string` | `"https://raw.githubusercontent.com/peterOS-pgm-get/"` | Git repository URL |
+| `log` | `Logger` | `pos.Logger('/home/.pgmLog/pgm-get.log')` | Logger |
+| `warnOld` | `boolean` | `true` | Warn on old program detected |
+| `manifest` | `ProgramData[]` | `{}` | List of all known programs |
+| `_manifest` | `table<string: ProgramData>` | `{}` | Table of all known programs, indexed by program name |
+| `programs` | `ProgramData[]` | `{}` | List of all installed programs |
+| `_programs` | `table<string: ProgramData>` | `{}` | Table of all installed programs, indexed by program name |
 
 # Detail
 
@@ -161,7 +164,7 @@ Install a program from remote.
 pgmGet.upgrade(toShell: nil|boolean) -> boolean, nil|string
 ```
 
-Upgrade all programs if possible
+Upgrade all programs if possible.
 
 #### Parameters
 - `toShell`: `nil|boolean` - If status should be printed to shell, defaults to `false`
@@ -177,7 +180,10 @@ Upgrade all programs if possible
 pgmGet.uninstall(program: string, toShell: nil|boolean) -> boolean, nil|string
 ```
 
-Uninstall a program, and remove it from local registry
+Uninstall a program, and remove it from local registry.
+
+> [!IMPORTANT]
+> **Requires Super User**
 
 #### Parameters
 - `program`: `string` - Program name
